@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – SMHAGRI</title>
+  <meta name="description" content="Contactez SMHAGRI pour vos besoins agronomiques" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2d5a27;
+      --primary-dark: #1e3f1a;
+      --secondary: #8b5a2b;
+      --accent: #c4d6b0;
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --text: #2c3e2c;
+      --text-light: #6b7c6b;
+      --font: 'Outfit', sans-serif;
+      --xs: 0.5rem;
+      --sm: 1rem;
+      --md: 2rem;
+      --lg: 4rem;
+      --radius: 8px;
+      --shadow-sm: 0 2px 4px rgba(45, 90, 39, 0.05);
+      --shadow-md: 0 4px 12px rgba(45, 90, 39, 0.1);
+      --shadow-lg: 0 8px 24px rgba(45, 90, 39, 0.15);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--sm); }
+    a { color: inherit; text-decoration: none; transition: color .3s; }
+    ul { list-style: none; }
+    .header {
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-container {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-img { height: 50px; width: auto; }
+    .nav-list { display: flex; gap: var(--md); }
+    .nav-link { font-weight: 500; position: relative; }
+    .nav-link:hover { color: var(--primary); }
+    .contact-btn {
+      background: var(--primary);
+      color: white;
+      padding: .5rem 1.25rem;
+      border-radius: 50px;
+    }
+    .contact-btn:hover { background: var(--primary-dark); }
+    .nav-item { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--radius);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: .3s;
+    }
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu a { display: block; padding: .75rem 1.5rem; }
+    .dropdown-menu a:hover { background: var(--accent); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    .hamburger {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background: var(--primary);
+      position: relative;
+    }
+    .hamburger::before,
+    .hamburger::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 2px;
+      background: var(--primary);
+      left: 0;
+    }
+    .hamburger::before { top: -8px; }
+    .hamburger::after { top: 8px; }
+    .main-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--lg) var(--sm);
+    }
+    .contact-container {
+      max-width: 600px;
+      width: 100%;
+      background: var(--surface);
+      padding: var(--lg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .contact-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--primary);
+      margin-bottom: var(--sm);
+    }
+    .contact-subtitle {
+      color: var(--text-light);
+      margin-bottom: var(--md);
+      font-size: 1.1rem;
+    }
+    .contact-info {
+      background: var(--accent);
+      padding: var(--md);
+      border-radius: var(--radius);
+      margin: var(--md) 0;
+    }
+    .email-display {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin: var(--sm) 0;
+      word-break: break-all;
+    }
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto var(--sm);
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-icon svg {
+      width: 30px;
+      height: 30px;
+      stroke: white;
+    }
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.75rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: .3s;
+      cursor: pointer;
+      margin-top: var(--sm);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      margin-left: var(--sm);
+    }
+    .btn-secondary:hover {
+      background: #6d4621;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .footer {
+      background: var(--primary-dark);
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      padding: var(--md) 0;
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        transform: translateY(-150%);
+        transition: .3s;
+        box-shadow: var(--shadow-md);
+      }
+      .nav.active { transform: translateY(0); }
+      .nav-list {
+        flex-direction: column;
+        gap: var(--sm);
+        padding: var(--sm);
+      }
+      .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        margin-top: var(--xs);
+      }
+      .btn-secondary {
+        margin-left: 0;
+        margin-top: var(--xs);
+      }
+      .contact-container { padding: var(--md); }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="container header-container">
+    <a class="logo" href="index.html">
+      <img src="logo.png" alt="SMHAGRI Logo" class="logo-img">
+    </a>
+    <nav class="nav">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="#">L'entreprise</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Manifeste</a></li>
+            <li><a href="#">Équipe</a></li>
+            <li><a href="#">Partenaires</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link contact-btn" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" aria-label="Menu">
+      <span class="hamburger"></span>
+    </button>
+  </div>
+</header>
+<main class="main-content">
+  <div class="contact-container">
+    <div class="contact-icon">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    </div>
+    <h1 class="contact-title">Contactez-nous</h1>
+    <p class="contact-subtitle">Notre équipe est à votre écoute pour répondre à toutes vos questions</p>
+    <div class="contact-info">
+      <p style="color: var(--text-light); margin-bottom: var(--xs);">Adresse email :</p>
+      <div class="email-display">contact@smhagri.fr</div>
+    </div>
+    <a class="btn btn-primary" href="mailto:contact@smhagri.fr">Envoyer un email</a>
+    <a class="btn btn-secondary" href="index.html">Retour à l'accueil</a>
+  </div>
+</main>
+<footer class="footer">
+  <p>© 2025 SMHAGRI – Tous droits réservés</p>
+</footer>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    if (menuButton && nav) {
+      menuButton.addEventListener('click', () => {
+        nav.classList.toggle('active');
+      });
+      document.addEventListener('click', (e) => {
+        if (!nav.contains(e.target) && !menuButton.contains(e.target)) {
+          nav.classList.remove('active');
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
